@@ -145,6 +145,35 @@ Uses the `st.js` engine to load data to json templates.
 
 Traverses the JSON and coordinates each component to launch a new Scene, Actions and Services.
 
-## Linter
+### Linter
 
 Parses the JSON and triggers errors if found.
+
+### OptionParser
+
+Parses the options 
+
+### StyleParser
+
+Converts style options to standarized native objects.
+
+### ParseExceptions
+
+Different Exceptions when parsing.
+
+### RunTimeExceptions
+
+Different exceptions triggered in runtime.
+
+## Core Components
+
+Components that must be present in the core (not by extensions).
+
+### Service: $agent 
+
+$agent service is the main bridge between native and webviews
+
+### Component: WebView
+
+The webview is the only drawable component included by default in the core.
+
