@@ -128,3 +128,23 @@ Controller.view = canvas.draw() // Returns a new view object
 An interface for any component that wants to be drawable in canvas.
 
 * - draw;
+
+## Scene
+
+Holds a new Scene. A scene controls the Canvas object and stores scene bound related data and components.
+
+## SelectTransformEngine
+
+Uses the `st.js` engine to load data to json templates.
+
+* + run: (Dictionary) template with: (Dictionary) params inContext: (JSContext) context;
+* + runInDefaultContext: (Dictionary) template with: (Dictionary) params;
+* + runInNewContext: (Dictionary) template with: (Dictionary) params;
+
+## Runner
+
+Traverses the JSON and coordinates each component to launch a new Scene, Actions and Services.
+
+## Linter
+
+Parses the JSON and triggers errors if found.
