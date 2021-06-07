@@ -1,0 +1,130 @@
+:toc: macro
+:toclevels: 3
+:ext-relative:
+
+The jasonette arquitecture is structured in different components. Each with it's unique responsability.
+
+toc::[]
+
+## Networking
+
+The networking component is responsible for making _Network_ requests. 
+It receives some params and returns _DATA_ objects.
+
+### HTTP
+
+The https://developer.mozilla.org/en-US/docs/Web/HTTP[HTTP] module contains methods for making
+GET, POST, PUT, PATCH, DELETE and HEAD requests.
+
+## FileSystem
+
+The file system component is responsible for reading and writing to the internal file system.
+
+### Reader
+
+This reads files from the file system and returns them as _DATA_ objects.
+
+### Writer
+
+This write files to the file system.
+
+## Permissions
+
+The permissions component is responsible for requiring user authorization for various actions.
+
+## Encoding
+
+This component is responsible for encode/decode various media types.
+
+### PlainText
+
+Transform a DATA to a text representation and vice versa.
+
+### JSON
+
+Transforms a JSON document to a native object and vice versa.
+
+## ExtensionManager
+
+Travels the projects files and loads extensions.
+
+- ActionExtension: An extension that provides a new action. E.g $network.get
+- ComponentExtension: An extension that provides a new drawable component. E.g. $util.alert
+- ServiceExtension: An extension that is not bound to the current view lifecycle. Can operate in background. E.g $agent
+
+## DependencyInjectionManager
+
+A simple DI container for getting instances of different components.
+
+## ConfigManager
+
+A simple configuration manager for getting different settings.
+
+This config should be a simple self executing JS file that returns a JSON string.
+
+## JSEngine
+
+A wrapper to the native JavaScript engine. Can create new contexts and execute JS instructions.
+
+- createNewContext;
+- defaultContext;
+- setDefaultContext: (JSContext) context;
+- run: (String) js inContext: (JSContext) context;
+- runInNewContext: (String) js;
+- runInDefaultContext: (String) js;
+
+### JSApp
+
+Executes a special formatted JavaScript file that returns a JSON object.
+This is a special case to enable easier development. Since using normal JSON files can be cumbersome
+in larger projects. A self executing JavaScript that returns a JSON is a nice way to provide better tools to developers.
+
+```js
+// The JS file should be a self executing function that returns a JSON
+(() => {
+  return JSON.stringify({
+    '$jason': {
+        'head' : {
+          'title': 'Hello'
+        }
+     }
+  });
+})();
+
+```
+
+## Logger
+
+Simple logging component for depuration.
+
+## InitManager (Jasonette)
+
+Component that initialize the engine and process the first lifecycle events.
+
+## Router
+
+Given an identifier returns the associated class and method that sould be called.
+
+- Example: `$util.alert` -> `Util Extension, Alert Method`
+
+## Canvas
+
+Create a new Canvas where you can Draw different components.
+
+```js
+canvas = Canvas.new()
+canvas.add(Label.new('My Label', x=10, y=20, canvas))
+Controller.view = canvas.draw() // Returns a new view object
+```
+
+* + newCanvas;
+* + parseCoordinates: (String) x (String) y;
+* + parseSize: (String) width (String) height;
+* - add: (IamDrawable) component;
+* - draw;
+
+### IamDrawable
+
+An interface for any component that wants to be drawable in canvas.
+
+* - draw;
