@@ -111,6 +111,15 @@ Given an identifier returns the associated class and method that sould be called
 
 Create a new Canvas where you can Draw different components.
 
+The Canvas would consist of some built in structures like:
+
+- A navigation bar (hidden by default)
+- A tab bar (hidden by default)
+- A background layer 
+- A front layer (normal draw area)
+- Z layer 1
+- Z layer 2
+
 ```js
 canvas = Canvas.new()
 canvas.add(Label.new('My Label', x=10, y=20, canvas))
@@ -173,7 +182,102 @@ Components that must be present in the core (not by extensions).
 
 $agent service is the main bridge between native and webviews
 
+### Service: $storage
+
+A front end to an internal SQLite database and Key Value stores (Keychain)
+
+- $storage.db.query: Execute a SQL query
+- $storage.db.dump: Returns the SQL dump of the current db
+- $storage.db.delete: Empty the SQL db.
+- $storage.get: Get the Keystore Value
+- $storage.set: Set the Keystore Value
+- $storage.delete: Empty all the Keys and value stored.
+
+### Service: $logger
+
+A front end to a internal Logger System
+
+- $logger.trace
+- $logger.debug
+- $logger.info
+- $logger.warn
+- $logger.error
+- $logger.critical
+
+### Service: $network
+
+A front end to the internal Networking System.
+
+- $network.http.get (short $http.get)
+- $network.http.post (short $http.post)
+- $network.http.put (short $http.put)
+- $network.http.patch (short $http.patch)
+- $network.http.delete (short $http.delete)
+- $network.http.head (short $http.head)
+
+
 ### Component: WebView
 
-The webview is the only drawable component included by default in the core.
+The webview is the only drawable component included by default in the core. (In a form of a built in plugin).
+
+- Add Headers and special configurations.
+
+### Events
+
+Events triggered on the lifecycle of the app
+
+#### $load
+
+Executed only once the app is opened.
+
+#### $pull
+
+Executed when a pull to refresh is triggered.
+
+## JSON structure
+
+The structure would be mostly the same, with the addition of some fields.
+
+- `deps`: Stores the dependencies related to this json scene.
+
+```json
+"$jason": {
+  "deps": {
+    "jasonette": "2.1.0",
+    "jasonette-webcontainer": "1.0.0"
+  }
+}
+```
+
+- `alias`: A way of creating shorthand aliases for calling actions or components.
+
+```json
+"alias": {
+  "$http.get": "$network.http.get"
+}
+```
+
+- `hooks`: Contains logic to be executed before and after specific events.
+
+It would contains an array of objects.
+
+```json
+"$jason": {
+  "hooks": {
+    "before": {
+       "$util.alert": [{
+             "if": "always",
+             "do": {}
+       }]
+    },
+    "after": {
+        
+    }
+  }
+}
+```
+
+
+
+
 
