@@ -283,29 +283,69 @@ It would contains an array of objects.
 }
 ```
 
-## Plugin Arquitecture
+## Extension Arquitecture
 
 Normally a JavaScript file with some settings for this plugin.
 
 ```js
 {
-  "path": "$util.alert", // a path to call this plugin in json. must be unique.
-  "alias: "$alert.show", // another way of calling this plugin in json. must be unique
-  "classes": {
-    "android": {
-       "name": "JasonUtilAlert", // Tell which class it would load
-       "method": "show", // Tell which method it would call
-    },
-    "ios":  {
-       "name": "JasonUtilAlert", // Tell which class it would load
-       "method": "show", // Tell which method it would call
-    },
-  },
-  "deps": {
-     "jasonette-core": "2.1.0", // minimum version of jasonette compatibility
-     "android": "22", // the os required versions
-     "ios": "13.0" 
-  }
+    "extension": {
+        "title": "Utils",
+        "description": "",
+        "url": "",
+        "authors": [{
+            "name": "",
+            "email": ""
+        }],
+        "license": "MIT",
+        "deps": {
+            "jasonette-core": "2.1.0", // minimum version of jasonette compatibility
+            "android": "22", // the os required versions
+            "ios": "13.0" 
+        },
+        "components": [{
+            "path": "$util.alert", // a path to call this plugin in json. must be unique.
+            "alias": "$alert.show", // another way of calling this plugin in json. must be unique
+            "options": { // options allow specifying help to the linter and parser.
+                "title": {
+                    "type": "string",
+                    "description": "The title for the alert",
+                    "required": false,
+                    "default": "Empty String." // A default value if is not required
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Some text to show inside the alert",
+                    "required": false,
+                    "default": "Empty String." // A default value if is not required
+                },
+                "button:ok": {
+                    "type": "string",
+                    "description": "Overrides the text in the OK button",
+                    "required": false,
+                    "default": "Empty String." // A default value if is not required
+                },
+                "button:cancel": {
+                    "type": "string",
+                    "description": "Overrides the text in the Cancel button",
+                    "required": false,
+                    "default": "Empty String." // A default value if is not required
+                }
+            },
+            "classes": {
+                "android": {
+                    "file": "JasonUtilAlert.java",
+                    "class": "JasonUtilAlert", // Tell which class it would load
+                    "method": "show", // Tell which method it would call
+                },
+                "ios": {
+                    "file": "JasonUtilAlert.m",
+                    "class": "JasonUtilAlert", // Tell which class it would load
+                    "method": "show", // Tell which method it would call
+                }
+            }
+        }]
+    }
 }
 ```
 
