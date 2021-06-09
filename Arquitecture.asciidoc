@@ -215,6 +215,12 @@ A front end to the internal Networking System.
 - $network.http.delete (short $http.delete)
 - $network.http.head (short $http.head)
 
+### Action: $system
+
+A small action to fetch system details
+
+- $system.info (current os, time, device)
+
 
 ### Component: WebView
 
@@ -243,7 +249,7 @@ The structure would be mostly the same, with the addition of some fields.
 ```json
 "$jason": {
   "deps": {
-    "jasonette": "2.1.0",
+    "jasonette-core": "2.1.0",
     "jasonette-webcontainer": "1.0.0"
   }
 }
@@ -277,6 +283,31 @@ It would contains an array of objects.
 }
 ```
 
+## Plugin Arquitecture
+
+Normally a JavaScript file with some settings for this plugin.
+
+```js
+{
+  "path": "$util.alert", // a path to call this plugin in json. must be unique.
+  "alias: "$alert.show", // another way of calling this plugin in json. must be unique
+  "classes": {
+    "android": {
+       "name": "JasonUtilAlert", // Tell which class it would load
+       "method": "show", // Tell which method it would call
+    },
+    "ios":  {
+       "name": "JasonUtilAlert", // Tell which class it would load
+       "method": "show", // Tell which method it would call
+    },
+  },
+  "deps": {
+     "jasonette-core": "2.1.0", // minimum version of jasonette compatibility
+     "android": "22", // the os required versions
+     "ios": "13.0" 
+  }
+}
+```
 
 
 
