@@ -1,0 +1,121 @@
+A successful product needs a lot of time and resources. Having a shared vision that motivates, unites and resonates with prople working on the product, provides a common north and facilitates collaboration. Life is too short to work on products you don´t believe in.
+
+A good vision should be big, inspiring, easy to communicate and understand. To achieve this, is best to use a short, memorable phrase.
+
+## Vision
+
+_Jasonelle_ vision is "*Mobile Apps as easy as writing a blog post*". Is based on the following comments made by _Ethan_ on the https://www.producthunt.com/@gliechtenstein[Product Hunt]'s post for the original _Jason_ and _Jasonette_ projects.
+
+[quote, Ethan Gliechtenstein, Product Hunt's Post]
+____
+
+I found that it takes too much effort going 
+from having an idea to building an app and having the world use it. 
+I wanted a way to have an idea, turn it into a fully functional native app, 
+and share it with the world, all in the next 10 minutes, almost like writing a blog post.
+That's why I built Jason. Jason is a completely hackable iOS client that does what 
+you tell it to do. You just write a script in JSON and load it from Jason. 
+Jason then interprets it in realtime and turns it into a native app. 
+
+(...)
+
+All the native code necessary is already packaged inside Jasonette and all you're doing is writing a script (in JSON) to remote control them to make the app shapeshift at your convenience. I think it's easier to understand if I compare it to a web browser. You can see all kinds of cool stuff happen inside a web browser, but they are constrained within the browser apis and html/js/css implementation. That's what Jasonette does, except that you end up with an actual standalone native app.
+
+____
+
+## Vision Board
+
+*Vision*: _Mobile Apps as easy as writing a blog post_.
+
+[width="100%", cols="4"]
+|===
+| *Target Group* | *Needs* | *Product* | *Business Goals*
+| Single/Hobby Developers | Having an easy to learn, easy to use tool for developing mobile apps | JSON declarative language & JavaScript | Using JSON and JavaScript allows quick adoption and low entry barriers since they are known technologies and available both in iOS and Android.  
+| Agency Developers | Having a tool that allows results in tight schedules | Wizards and ready to go solutions, with little configuration needed | Will appeal to agencies doing fast product iterations for their clients.
+| Small Businesses | Having a tool that allows building a product with little to none monetary costs | Open Source Licensed Code and Tools | Jasonette beign an open source tool allows to cater to a broader range of people and businesses.
+|===
+
+## Competitors
+
+### Native Android / iOS
+
+#### Strenghts
+
+- Backed by big companies
+- 100% native performance
+- Huge community of experts, businesses and tools
+
+#### Weaknesses
+
+- Expensive to hire professionals
+- Same functionality must be coded twice in different languages (Android, iOS)
+- Development takes more time compared to making a website.
+- Most apps can be created using web technologies today. Only some specific requirements need native access.
+
+
+### React Native / Native Script
+
+#### Strenghts
+
+- Backed by big companies
+- Huge amount of libraries and tools
+
+#### Weaknesses
+
+- Steep learning curve
+- Huge amount of plugins and libraries that do the same thing. Desition fatigue and some unmaintained dependencies.
+
+### Flutter / Xamarin
+
+#### Strenghts
+
+- Backed by big companies
+- 100% native
+
+#### Weaknesses
+
+- Steep learning curve
+
+### Cordova / Capacitor
+
+#### Strenghts
+
+- Backed by big companies
+- Huge amount of libraries and tools
+
+#### Weaknesses
+
+- Requires developer experience
+- Some plugins can be outdated 
+
+## Business Model
+
+In order to reach the desired business benefits stated in the vision a business model should be created as a complement. This section defines the monetization strategy for _Jasonelle_.
+
+### Viable Monetization Strategies
+
+#### Selling Complementary Tools and Plugins
+
+Sell a yearly fee for accesing a private repository of complementary tools to Single Developers/Agencies that ease their life providing a officially maintained code.
+
+#### Selling Consultancy Services
+
+Sell hourly fee for video conferencing to quickly resolve questions and receive orientation on solving issues with _Jasonette_.
+
+#### Selling Development Services
+
+Sell services for implementing special features or give priority on solving bugs.
+
+#### Selling Official Merchandize
+
+Maybe stickers, t-shirts and other memorabilia to help funding the development costs.
+
+### Non Viable Monetization Strategies
+
+#### Donations/Patrons
+
+Since _Jasonette_ is an open source product with a lot of different contributors it would be needed to share with them a percentage of the donations received. This is logistically difficult to achieve and it would be hard to determine how much percentage each contributor gets. So a donation based approach is discarted.
+
+#### Dual License (Open Core)
+
+_Jasonette_'s core must be always open source under a permissive license. Having two versions of the same product or an enhanced product with a different propietary license it would be difficult to maintain. It's best to have a simple product with a robust set of tools and then provide specific extensions that could be monetized.
