@@ -1,0 +1,171 @@
+_Jasonette 2_ was the version forked from the original _Jasonette_ made by https://github.com/jasonette/[_Ethan_]. In this section we will dissect the framework in order to extract good ideas and document the design choices made. We will heavily use the https://www.researchgate.net/publication/326041072_Evaluation_of_the_development_framework_Jasonette[_Evaluation of the development framework Jasonette_] document as the main reference and base text for some sections.
+
+## About
+
+_Jasonette_ provides a container app in which metadata can be stored to define a name, description or icons. The metadata also includes an _URL_, which refers to the file where the _JSON_ code of the app is stored. For the implementation of the structures, contents and functions of _Jasonette_, only the description language _JSON_ is needed. In order to build the app and create the installation files for _Android_ and _iOS_ we had to install the corresponding development environments (_Android Studio_ for _Android_ and _Xcode_ for the _Apple platforms_).
+
+## JSON 
+
+https://www.json.org/json-en.html[JSON] (_JavaScript Object Notation_) is a lightweight data-interchange format. Used to define data, components, layout and logic inside _Jasonette_ apps. This desition to use _JSON_ instead of a traditional programming language gave birth to special tools like https://selecttransform.github.io/site/[Select Transform].
+
+### Good Ideas
+
+Choosing _JSON_ instead of a traditional programming language forced to think outside the box. Specially forcing to use _declarative style_ programming. _Declarative Style_ is a programming technique mainly used in https://en.wikipedia.org/wiki/Fluent_interface[Fluent Interfaces].
+
+Most frameworks use a combination of _HTML_ (Hypertext Markup Language), _CSS_ (Cascading Style Sheets) and a scripting language like _JavaScript_. On this basis, a native app is then generated. _Jasonette_ took a different approach that no build tools (appart from _Xcode_ and _Android Studio_) were needed to generate a native app, since a single json file contained both data and logic.
+
+A _JSON_ file containing application data, components, style and logic can be easily shared and parsed for integrations in other systems. Easing the development of complementary tools.
+
+A standard structure with different modules that can be mixed to create a native application.
+
+### Problems
+
+Currently _Jasonette_ doesn’t provide a debugger to search the code for errors. Using an editor, only the syntax of _JSON_ will be checked for correctness. However, it won’t be checked if the code is correct regarding the specifications of _Jasonette_. Furthermore, it’s not possible to use debugging methods like breakpoints to examine individual code blocks for their logical correctness and occurring errors. If an error occurs, there is no error message displayed in a console, for example, therefore it is unclear why the code doesn’t work as expected. Own output logs can only be inserted at particular spots in the code in order to localize the error. To avoid errors, there shouldn’t be made too many changes in the code at once. To keep the error range small, after small changes implementations should be executed.
+
+The idea behind _Jasonette_ is powerful. To build an app according to the modular principle, only with a _JSON_ structure, seems to be simple. It is not a great effort to achieve first results with the framework because no programming knowledge is necessary. Especially apps with static content can be implemented quickly and easily. As soon as data is to be loaded from a backend, it becomes more complicated. By missing syntax check and error messages, the development gets unnecessarily complicated. Here, results can be achieved faster at native development level.
+
+_JSON_ syntax is extremely strict and cumbersome to program with (for humans). Transpilers such as https://json5.org/[_JSON5_] or https://hjson.github.io/[_HJSON_] that includes new features such as comments and forgiving syntax, brings little benefit simplifying the structure. With _JSON_ you have more repetition and are more prone to errors.
+
+### Possible Solutions
+
+Additionaly to allowing _JSON_ it would be a good idea allowing a _JavaScript_ function that returns a _JSON_ object that is executed before parsing the _JSON_. This will help reducing the developer aches and improve the ecosystem with _JavaScript_ tools before compilation to _JSON_.
+
+Tools that can parse, debug, test and lint _JavaScript_ are widely available. Even using other languages such as _TypeScript_ that transpiles to _JavaScript_ is a fairly common practice.
+
+The modular principle with a standarized structure can be achieved using a common library of _JavaScript_ classes, functions, objects, variables and structures.
+
+
+## Familiarization Effort 
+
+_Jasonette_ advertises with its low familiarization effort:
+
+> With Jasonette, you don’t even have to be a programmer. Anyone can make an app. And do it in minutes not days or weeks.
+
+### Problem
+
+Trying to implement an app with _Jasonette_ without having programming experience may work, but not within minutes. An user does not know how to set up a development environment without ever having written software. In fact, first results are accomplished within one hour, maybe less, if the user is not a beginner. To implement a more complex app with a larger functionality range, _Jasonette_ claims more time and effort. 
+
+Expertise in coding enormously promotes the quality and logical capabilities of the app, as well as the ability to integrate external contents. To summarize, only one of the statements quoted above proves true. Either, the user is no programmer and therefore does need more time than just a few minutes to create an app, or the user can do it in minutes, but he is a 
+programmer with experiences in _JSON_, development environments, _HTML_ and _CSS_, _JavaScript_ at least.
+
+### Possible Solutions
+
+Set clear expectations that some basic knowledge of development for mobile app and web is required in order to create more elaborate applications. 
+
+Elaborate documents that covers those basic knowledges in order to flat the learning curve.
+
+## Platform differences
+
+There are differences with _iOS_ and _Android_ rendering. If an _Android_ app is created and it's observed that the design fits. And after that is compiled to an _iOS_ app, the design can look completely different and possibly not usable. This means that the code must be adjusted for _iOS_. It doesn’t make sense for a `platform-independent` framework that the code must be adjusted for every platform.
+
+The development of new features was dependent on the capabilities of both platforms. Normally a feature was not implemented unless both platforms supported them at the same time. This approach limits the use of features that are available only in _Android_ or only in _iOS_.
+
+### Possible Solutions
+
+Implement each component with sensible style defaults. Probably using an approach similar to CSS frameworks like https://github.com/oxalorg/sakura[Sakura.css].
+
+Do not advertise the framework as `platform-independent`. The framework should be a set of tools and components that ease the development of native applications. But the code should be adapted to fit the platform's constraints. Other frameworks like _Flutter_ and _Felgo_ can normalize the look and feel of it's components because they rely on a custom rendering engine. Since _Jasonette_ would depend on the rendering engine of each platorm, a truly `platform-independent` look and feel can not be achieved with little effort. It's better to advertise that the code, although can be reused, should be adapted to each platform look, feel and available features.
+
+Each platform could have it's own set of components and features. So it's easier to evolve separated of other platform capabilities.
+
+It isn't about being _cross-platform_. It is all about giving tools that ease the developer experience on each platform. _Jasonette_ doesn't have to make compromises for other platforms. It can concentrate on creating the best API for mobile operating systems and hardware. _Jasonelle_ is going for custom hardware, custom software to get the best performance. _Jasonelle_ is about creating wonderful tools that pleases it's users.
+
+## Protection and Security Issues
+
+It is important to hide confidential data. Otherwise, it would be easy for people to obtain confidential information. Using only _Jasonette_, it is not possible to hide data. This is because _Jasonette_, as the name already suggests, is based on _JSON_, which was primarily not intended to hide information. _JSON_ is a standard for exchanging data in an independent format. Everything that is put into a _Jasonette_ code can be seen in the app, if only _Jasonette_ is used. 
+
+### Possible Solutions
+
+Provide easy to use encryption and decryption methods using standard tools and techniques that could protect confidential information inside the code. With this approach the application shared as text can be decrypted inside the native engine and interpreted.
+
+## Integration of Additional Frameworks
+
+Extending the _JSON_ syntax or implementing other tools or frameworks that complements _Jasonette_ is not an easy task. Using tools like a testing framework such as _mocha_ or _Jasmine_ is clumbsy at least and nearly impossible at most. Creating new components, actions and services is possible, but the documentation is not clear and examples are slim.
+
+### Possible Solutions
+
+Changing the language to _JavaScript_ instead of _JSON_ could solve most issues regarding adding tools such as _Jasmine_. Nevertheless the framework architecture must support such integrations with other tools.
+
+It must be properly documented how to add extensions and create more elaborate examples.
+
+## Extensions
+
+The current architecture of _Jasonette_ is divided in the following elements:
+
+- Components: Normally views such as buttons, labels, images. Are defined withing the _JSON_ file alongside a native implementation.
+
+- Actions: A behaviour that a component or event triggers. Actions can interact with Services. Are defined whitiin the _JSON_ file alongside a native implementation.
+
+- Event: A system event such as load the app, change orientation, the app went foreground, push notification arrived. The event handler is defined within the _JSON_ file. The event trigger is defined in native code, triggered from actions, components, services or system.
+
+- Service: An object which lifecycle does not depend on the current screen. It's initialized on the app startup. A service can trigger _Events_. Services are native code only. It's similar to _daemons_ of Linux ecosystems. An _Action_ can call a service to execute some behaviour.
+
+An _Extension_ can be a native code that implements a _Component, Action or Service_. Such extension can add new _JSON_ elements that can be used.
+
+### Good Ideas
+
+This way of separating concerns is something that can be used in future iterations. Maybe add additional elements such as Configuration or similars.
+
+
+## State Management
+
+The current state management of _Jasonette_ is using `$render` and `$reload` calls. It does not automatically renders the screen when some variable changes or event occurs. This is a key difference between other frameworks like `React Native` that manages the state and triggers renders on every state change.
+
+### Good Ideas
+
+This way is more perfomance wise. You can directly trigger a state render. Automating the rendering of state can be achieved by _JavaScript_ objects, so this architecture can be implemented in future iterations.
+
+## Tighly Coupled Code and Dependency Hell
+
+The code in _iOS_ and _Android_ was heavily coupled and used a lot of external dependencies. It was not easy to change the core implementation of buttons or other areas. The dependencies used tools such a _cocoapods_ and _gradle_ to handle them, but they became obsolete, unstable or unmaintained. Since most of the dependencies do not have an active maintainer anymore.
+
+### Possible Solutions
+
+Modularize the code using plugins arquitecture. Have a single kernel that does most of the boilerplate and all the other elements are made using extensions. Also implement only the most used components, actions and services. The core library should be slim.
+
+Using _cocoapods_ and _gradle_ will only be required as a last resource and optionally to the users. Is better to require that the code is included manually to the project file. This would avoid creating unnecesary configs. Some tool could be created to ease including files to the project structure that follows a simple convention. Apple now requires a paid developer account to use external frameworks (not bundled with iOS). So it´s best to compile the code without external frameworks to enable using a free developer account if possible.
+
+## Document Structure
+
+_Jasonette_ was arquitected as a _"Web Browser for Mobile Apps"_. In contrast to other technologies, a specific structure must be followed to create a functional application. This was specially required since _JSON_ does not allow a free form structure that a traditional programming language allows.
+
+_Jasonette_ took inspiration of _HTML_ documents. A typical app structure contains the following elements:
+
+- `$jason`: This element is required. Is the root element that the engine would seek for information of layouts, data and logic.
+
+- `$jason.head`: This element contained meta information and as a container for other relevant elements.
+
+- `$jason.head.styles`: This element contained styles that could be applied globally as `classes`. Using the `class` property in components.
+
+- `$jason.head.actions`: This element contained system event handlers such as `$load` or `$show` and global actions that could be called using `{"trigger": "my_action"}` inside components.
+
+- `$jason.head.scripts`: This element contained inline or imported _JavaScript_ functions, that could be called inside the `{{}}` backets.
+
+- `$jason.head.templates`: This contained "_templates_" that could be rendered to generate `$jason.body` with dynamic data. Normally using `$render` inside the `$jason.head.actions.$load` event. Templates allowed to use `{{}}` brackets.
+
+- `$jason.head.agents`: This element contained the `$agents` feature. This was the foundation of the `$webcontainer` component (used inside `$jason.body.background`). With this feature you could define a web engine that used _HTML_, _CSS_ and _JavaScript_ to implement external services that could communicate with native components and services.
+
+- `$jason.body`: This element contained all the related components and it's actions, styles and contents.
+
+- `$jason.body.header`: This element defined the upper level of the view. Normally related to a navigation bar.
+
+- `$jason.body.sections`: This element defined the middle level of the view.
+
+- `$jason.body.footer`: This element defined the lower level of the view. Normally related to tabs or inputs.
+
+- `$jason.body.layers`: This element defined layers. Layers are floating elements that can be configured to be resized, dragged, rotated, and react to actions. A layer is rendered on top of any other element. A layer can be a label or a image button.
+
+- `$jason.body.background`: This element defined the background of the whole screen. It could be a simple color, an image, a camera view or a whole `$webcontainer` element.
+
+- `$jason.body.style`: This element defined common styles for the body.
+
+### Good Ideas
+
+Some elements were created to circumbent _JSON_ limitations and could be ditched. Other elements such a `$body.header, $body.sections, $body.footer` can be reimplemented in future iterations. Is generally a good idea to follow standarized conventions in order to define an _App_ structure. Special objects can have common properties or methods that can be used. The `$jason.head.agents` is a good tool to enable extending webviews, but should be left as an optional extension rather than a core element.
+
+
+
+## References
+
+https://www.researchgate.net/publication/326041072_Evaluation_of_the_development_framework_Jasonette[
+Schmitt, Nicolas & Wesemeyer, Tim & Kissel, Marcel & Horvat, Dennis & Wünschel, Marco & Sattel, Michael & Lehmann, Yves & Herbstreith, Axel & Gröschel, Michael. (2018). Evaluation of the development framework Jasonette. 06.]
