@@ -1,0 +1,90 @@
+Influences can be from different sources. It´s important to gather ideas and concepts that could be useful in the design and development of the framework.
+
+## Wren programming language
+
+http://wren.io/[Wren] is a small, fast, class-based concurrent scripting language. Some ideas that can be used are the small number of keywords, simple api desing and overall slimness of the language. The community is friendly and welcoming.
+
+## ProcessWire CMS
+
+https://processwire.com/[Processwire] is a friendly and powerful open source CMS with an API that is a joy to use at any scale. Some ideas that can be extrapolated to _Jasonelle_ are:
+
+### Modular plugin architecture
+
+The CMS portion of ProcessWire is a group of modules built on top of the ProcessWire content management framework. Modules are not an afterthought or an extra, they are the system.
+
+### Proven stability
+
+The system has been in constant development and continuous improvement for more than 15 years. During this time, ProcessWire has always remained consistent and true to the original concept and API, always staying up-to-date while ensuring timeless familiarity and reliability to web developers and clients alike.
+
+### Easy and enjoyable to develop with
+
+It makes previously difficult projects easy, enjoyable and just plain fun. ProcessWire's API takes its inspiration from jQuery, providing a simple and enjoyable programming interface to working with your content. The API is based on simple PHP, so you don't have another tag-scripting language to learn. While some background in PHP helps with more complex tasks, it is not required to develop your sites with ProcessWire.
+
+### It’s already familiar to developers
+
+ProcessWire works the way you do, seamlessly integrating into your existing development tools and processes. There’s no new template system to learn either, it’s pure API goodness. Your design and development process won't be interrupted by ProcessWire because it's built to adapt to your way of doing things, not the other way around. Whatever your development tools are, you'll find them at home with ProcessWire.
+
+### Easy to upgrade
+
+It's incredibly simple to upgrade the ProcessWire core. Simply replace the /wire/ directory of your existing installation with the /wire/ directory from the new installation. 99% of the time, that's all there is to it! Should you prefer it.
+
+### Everything you want
+
+While there is an awesome ecosystem of optional add-on modules available for ProcessWire, the core product already comes with everything you need to build anything you can dream of. And ProcessWire does this without the bloat of other systems. It has everything you could need and nothing that you won't ever want. While ProcessWire's core is comprehensive and complete, both free and commercially supported add-on modules are always available too, and they can be excellent time saving optimizations for specific needs.
+
+
+## The little manual of API design
+
+https://github.com/papers-we-love/papers-we-love/blob/master/api_design/api-design.pdf[The Little Manual of API Design] is a wonderful document wrote by _Jasmin Blanchette_ at Nokia. Mainly describing the ideas and experiences learned when creating the https://www.qt.io/[QT framework API].
+
+## Using well understood technology
+
+The principles of http://boringtechnology.club/[Boring technology] by _Dan McKinley_ gives some reasonable advise.
+
+[quote, Dan MacKinley, Boring Technology]
+____
+We should generally pick the smallest set of tech that covers our problem domain, and lets us get the job done. That’s the case because operating a piece of technology at a professional level turns out to be really hard. It’s easy to get started with a lot of technology, but harder to do a really good job with it.
+
+You should tend to prefer mature things, and you should try not to use too many things. But it’s not an absolute principle. Sometimes it does make sense to add new technology to your stack. And it can even make sense to use a weird new thing. An excellent first question before adding something new is: “how would we solve the problem at hand without adding anything new?”. Assuming that you have a real problem, the answer is rarely that you can’t do it. You may need to resort to unnatural acts, but you can get pretty far with a minimal stack. It’s really worthwhile to actually write down what all of the awkward things you’d have to do are. A lot of the time when you do this, you realize that the situation isn’t really that bad. Or it may be bad, but not as bad as the task of operationalizing a new thing. But it can go the other way, too. You can list all of the unnatural acts and conclude that adding a new thing will be worth it.
+
+Most of the time, you should prefer technology that’s well understood, with failure modes that are known. Prefer things that let you focus your attention on what really matters. Think about what you’re doing holistically, and pick a few tools that cover your entire problem domain and solve all of your problems with them. The interesting thing here is that none of the tools that you pick may be the “right tool” for any given job. But they can still be the right choice for the total set of jobs. It’s important to master the tools that you do pick.
+
+You should be trying to climb up Maslow’s hierarchy, and worrying about the big picture. You shouldn’t be arguing about what database you’re going to use every single day at work. 
+
+How do you make developers happy?. Happiness comes from shipping meaningful work.
+____
+
+We want _Jasonelle_ to have the minimum possible of external dependencies. Try to use the available options in the operating system. Carefully select the tools needed and keep those slim. Select tools that are known and the most stable possible. Do not rush to implement a new tool or dependency, see first how can be solved with the available toolset.
+
+## Reduce Technical Weight
+
+_Bart Wronski_ wrote a wonderful https://bartwronski.com/2016/06/26/technical-weight/[article about technical weight].
+
+[quote, Bart Wronski, Techical Weight]
+____
+Technical weight is a property that makes your code, systems, decisions in general more “complex”, difficult to debug, difficult to understand, difficult to change, difficult to change active developer.
+
+Technical weight of code producing technical debt will usually be very large – this goes without saying. But also beautiful, perfectly written and optimized, data-oriented code can have large technical weight. It is also inevitable to have some systems like that, so what is the problem here?
+
+Every decision and solution has some technical weight. Some problems are just difficult and “most lightweight” one can be still a huge struggle. Some very heavy solutions are the way to go for given project and team and only way to progress.
+
+To understand technical weight you can use this analogy. Comparing a project / product / developing a technology to packing up when going on some trip. Depending on the kind of trip you need to pack. A minimum change of clothes, some water / food, backpack, maybe a tent and a sleeping bag… But someone can decide, “let’s take a portable grill!”; “let’s take specialized hiking gear!”; “let’s take a laptop, portable speakers and a guitar!”. All of those ideas can be decent and provide some value for certain kinds of trips, but then you need to carry them around for the duration of the whole trip. And for sure if your trip doesn’t involve a minivan, you don’t want to take all of those. If you are just walking, weight on your back will be too heavy for a long trip – it is inconvenient, making you more exhausted, stopping you more often and in some cases, you might not be able to finish your initial trip because of this weight. You can always throw them away after some point, but this is pure waste of money / initial investment.
+
+____
+
+We want _Jasonelle_ to have the lightess technical weight as possible so _"we don't have a whole town in our backs when going to a hiking trip"_. Strive to use simple solutions, instead of complex ones. Select available tested and known solutions instead of rewriting and maintaining custom made ones. Follow the https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it[KISS principles].
+
+## Consider the law of leaky abstractions
+
+_Joel Spolsky_ wrote about https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions[The Law of Leaky Abstractions].
+
+[quote, Joel Spolsky, The Law of Leaky Abstractions]
+____
+All non-trivial abstractions, to some degree, are leaky.
+
+Abstractions fail. Sometimes a little, sometimes a lot. There’s leakage. Things go wrong. It happens all over the place when you have abstractions.
+
+The abstractions we’ve created over the years do allow us to deal with new orders of complexity in software development that we didn’t have to deal with ten or fifteen years ago. And while these great tools let us get a lot of work done incredibly quickly, suddenly one day we need to figure out a problem where the abstraction leaked, and it takes 2 weeks to resolve. The Law of Leaky Abstractions could dragg us down.
+____
+
+_Jasonelle_ is an abstraction for mobile app development. So if some leak occur it should be easy to resolve. The native code should be well documented and contain useful comments and tools for people that needs to fix a bug, or implement a missing functionality.
