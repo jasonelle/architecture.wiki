@@ -1,0 +1,123 @@
+# State of the Art
+
+An analysis of the current mobile landscape would help to determine the core
+features that will differentiate _Jasonelle_ from alternatives in the market.
+
+## Webview Based Technologies
+
+Frameworks like https://cordova.apache.org/[Cordova] and https://onsen.io/[Onsen] provides access to native
+apis through a _JavaScript_ bridge. They are a _Web View_ inside a native wrapper. All the components are
+rendered using _HTML_, _CSS_ and _JavaScript_ components provided by the operating system.
+
+An alternative to using those frameworks is a _Progressive Web App_.
+
+### Progressive Web Apps
+
+Many apps would be best be a https://en.wikipedia.org/wiki/Progressive_web_application[_PWA_]. https://medium.com/@firt/progressive-web-apps-on-ios-are-here-d00430dee3a7[Howewer there are some limitations] compared with native _iOS_ apps. A _Progressive Web App_ does not need aproval for the Appstore or Playstore because they are a website with special capabilities.
+
+- The app can store offline data and files only up to 50 Mb.
+- If the user doesn’t use the app for a few weeks, iOS will free up the app’s files. The icon will still be there on the home screen, and when accessed the app will be downloaded again.
+- No access to some features, such as Bluetooth, serial, Beacons, Touch ID, Face ID, ARKit, altimeter sensor, battery information.
+- No access to execute code while in the background.
+- No access to private information (contacts, background location) and also no access to native social apps
+- No access to In App Payments and many other Apple-based services.
+- On iPad, no access to work with Side or Split Views sharing the screen with other apps, PWAs will always take the whole screen.
+- No Push Notifications, no icon badge or Siri integration.
+
+How can a _PWA_ overcome those limitations?. Maybe for push notifications you could use _SMS_ using https://www.twilio.com/sms[Twilio] or similar, or using a notification system that is internal web only. For features like _Bluetooth_ then you only hope could be creating a native app or wait until _Web Kit_ implements it.
+
+### Conclusion 
+
+_Jasonelle_ could become a good alternative to websites that needs _PWA_ capabilities and _Native_ features.
+Nevertheless is best to those applications try first to be a _PWA_ and avoid _Apple Review Guidelines_ if more than *80%* of the functionality can be implemented only using vanilla _Web Kit_ apis.
+
+## Custom Rendering Engine Technologies
+
+Frameworks like https://felgo.com/[Felgo] and https://flutter.dev/[Flutter] provides a custom rendering engine. Each component contains binding to custom languages (_Dart_, _QML_), and do not depend on _OEM_ components, so a compilation process is required to translate those files to native code. They are great for apps that needs lots of animations.
+
+### Conclusion
+
+_Jasonelle_ could be implemented in an engine that does not depends on _OEM_ components. Maybe using a game engine like https://www.cocos2d-x.org/[Cocos2d] would work. The main problem is that it would be needed to implement a huge amount of components to be a viable framework. Custom tools and process should be defined. It would take a humongous amount of time and code to have a minimum viable product. Is best to rely on already made components and battle tested technology, since _Jasonelle_ does not have the manpower needed to compete at the same level with _Felgo_ and _Flutter_.
+
+## Swift UI and Fluent Interfaces
+
+https://developer.apple.com/xcode/swiftui/[Swift UI] is a declarative style _Swift_ programming language syntax that’s easy to read and natural to write. It provides automatic support for Dynamic Type, localization, and accessibility features. It´s main focus is lowering the learning and implementation curve for _Apple_ app developers. Heavily uses https://en.wikipedia.org/wiki/Fluent_interface[fluent interfaces] (declarative style) api design pattern. It integrates wonderfully with the _Apple_ ecosystem and provides native perfomance (it does not have a bridge).
+
+### Conclusion
+
+_Swift UI_ is great, but is only available for _Apple_ ecosystem. _Flutter_ also implements https://flutter.dev/docs/get-started/flutter-for/declarative[Declarative UI]. _Jasonelle_ would benefit by implementing similar api designs and concepts. _Fluent Interfaces_ have some drawbacks for internal api developers, since you can easily have objects with huge amount of methods that can become unmaintainable. But for the end user it feels natural to read and write. _Declarative Style_ methods should be thoughfully engineered in order to be reasonable to maintain.
+
+## Native Bridge To Javascript Technologies
+
+Frameworks like https://reactnative.dev/[React Native], https://www.nativescript.org/[Native Script] and https://docs.axway.com/bundle/Titanium_SDK_allOS_en/page/titanium_sdk.html[Titanium SDK] works by abstracting native apis in a bridge and communicate to a _JavaScript_ runtime. Normally they require installation of complex development environments and tools to start working with them. Also a speed overhead is present (although not significative in most apps) because the need of a bridge to native.
+
+They rely on native components provided by the operating system (_OEM_ components). So custom code for each platform would need to be created (rendering differences between _iOS_ and _Android_). Also those frameworks seems to break backwards compatibility quite often (specially _React Native_). Normally the apps needs _"bundling"_ all of its dependencies and _"transpilation"_ of code. Finally the apps tend to be quite heavy weight because of the previous steps.
+
+### Conclusion
+
+This would be the best approach to _Jasonelle_ since it could leverage the _JavaScript Core_ engine from
+_Apple_ ecosystem (and https://github.com/LiquidPlayer/LiquidCore[LiquidCore] for _Android_ ecosystem). The main advantage of _Jasonelle_ would be focusing on simple tooling, having a ready to go environment. Also new versions of _Jasonelle_ will only break backward compatibility in extremely rare cases. The main focus of _Jasonelle_ should be a slim codebase and no need for extra steps like _"bundling"_ or _"transpilation"_ (optional).
+
+## Appstore Review Guidelines
+
+_Jasonelle_ must be available in _iOS_ ecosystem. So it must pass the https://developer.apple.com/app-store/review/guidelines/[Appstore Review Guidelines]. Apple is known to be strict when approving apps. Since _Jasonelle_ will use _Javascript_, the sections _4.7_ and _2.5.2_ of the _Appstore Review Guidelines_ and section _3.3.2_ of the https://developer.apple.com/services-account/download?path=/Documentation/License_Agreements__Apple_Developer_Program03232K20/Apple_Developer_Program_License_Agreement_20200323.pdf[Apple Developer Program License Agreement] are the most relevant to this use case.
+
+
+[quote, Appstore Review Guidelines, '2.5.2 Software Requirements']
+____
+Apps should be self-contained in their bundles, and may not read or write data outside the designated container area, nor may they download, install, or execute code which introduces or changes features or functionality of the app, including other apps. Educational apps designed to teach, develop, or allow students to test executable code may, in limited circumstances, download code provided that such code is not used for other purposes. Such apps must make the source code provided by the Application completely viewable and editable by the user.
+____
+
+
+[quote, Appstore Review Guidelines, '4.7 HTML5 Games, Bots, etc.']
+____
+Apps may contain or run code that is not embedded in the binary (e.g. HTML5-based games, bots, etc.), as long as code distribution isn’t the main purpose of the app, the code is not offered in a store or store-like interface, and provided that the software (1) is free or purchased using in-app purchase; (2) only uses capabilities available in a standard WebKit view (e.g. it must open and run natively in Safari without modifications or additional software); your app must use WebKit and JavaScript Core to run third-party software and should not attempt to extend or expose native platform APIs to third-party software; (3) is offered by developers that have joined the Apple Developer Program and signed the Apple Developer Program License Agreement; (4) does not provide access to real money gaming, lotteries, or charitable donations; (5) adheres to the terms of these App Review Guidelines (e.g. does not include objectionable content); and (6) does not offer digital goods or services for sale. Upon request, you must provide an index of software and metadata available in your app. It must include Apple Developer Program Team IDs for the providers of the software along with a URL which App Review can use to confirm that the software complies with the requirements above.
+____
+
+
+[quote, Apple Developer Program License Agreement (2020-03-23), 3.3.2 Program Requirements]
+____
+Except as set forth in the next paragraph, an Application may not download or install executable code. Interpreted code may be downloaded to an Application but only so long as such code: (a) does not change the primary purpose of the Application by providing features or functionality that are inconsistent with the intended and advertised purpose of the Application as submitted to the App Store, (b) does not create a store or storefront for other code or applications, and (c) does not bypass signing, sandbox, or other security features of the OS. (...)
+____
+
+By reading those agreements and guidelines, we can understand that using _Javascript_ files that specify _UIs_ and _logic_ are allowed. Those files can be inside the App bundle or remote fetched and interpreted, as long as they do not change the app dramatically from the one reviewed by Apple and uses the https://developer.apple.com/documentation/javascriptcore?language=objc[_Javascript Core_] framework to execute the code.
+
+If the App uses a _Web View_ it should only allow behaviours within the https://developer.apple.com/documentation/webkit?language=objc[_WebKit_]'s https://webkit.org/status/[limitations]. Exposing _Native APIs_ to _Web Views_ or _Javascript Core_ to third parties can be considered risky and the app may be deleted from _AppStore_. A clear definition of "third party" was not found, so maybe this can be interpreted as only applied to malicious code and libraries outside the app environment (google ads?). This also means that maybe the https://jasonelle.com/docs/legacy/agents/[Agents] feature of _Jasonette_ may need to be deprecated, or extracted from the core as an optional component to comply with Apple's guidelines or worse that the entire core of _Jasonelle_ may be not allowed. We have to see if Apps made with solutions like https://cordova.apache.org/[_Cordova_] (that heavily exposes _Native APIs_ to _Web Views_) keep existing in Apple ecosystem in the future.
+
+### Will Apple kill Cordova, React Native and similars?
+
+Hopefully not. Those technologies are used by a huge amount of people and businesses. It would not be
+wise for _Apple_ to only allow programming applications with native code. They would loose a huge amount
+of developers that does not like Swift or does not have the resources to build again their app with native
+technologies. Less developers means less number of apps in the Appstore, which means less hardware sold.
+_Apple_'s main revenue comes from hardware like _iPhones_, so a huge loss in developers is no good. But
+we can not be sure the next steps that _Apple_ could take.
+
+### Alternatives?
+
+Alternatives like _Felgo_ and _Flutter_ that uses native code with a custom rendering engine. Those may be possible to keep using because they do not expose _Native APIs_ to _Web Kit_ or _JavasScript Core_.
+
+### What it means for Jasonelle?
+
+_Jasonelle_ have a similar approach to app development as _React Native_. It exposes native APIs to Javascript using _JavaScript Core_ framework. If Apple kills _React Native_ and _Cordova_ it will kill _Jasonelle_ too.
+We can only hope that technologies that relies on exposing native APIS to _Javascript Core_ can still be used, otherwise we will have to sadly put _Jasonelle_ to sleep and move to other adventures.
+
+We hope for the best outcome and keep working on _Jasonelle_ until that day.
+
+### Conclusion
+
+Reading this website https://www.appstorereviewguidelineshistory.com/ is clear that section `4.7` was present in previous years with small fixes on each year. That would mean that this rule is not heavily enforced and may be depend on the mood of the reviewer and your luck to be aproved, which is basically a normal app review process.
+
+But is probable that many apps will be forced to be PWA converted since they will not meet the desing guidelines of minimum functionality and app like aesthetic.
+
+There was an issue in Mac Appstore for electron apps. https://github.com/electron/electron/issues/20027, they, for a long period of time could send their apps using private apis (A not heavily enforced rule). But Apple changed and become more strict, so electron was forced to solve that issue with private apis.
+
+Our opinion is that projects that exposes native APIs to _Javascript Core_ will continue to be accepted, but Apple could change and be more strict about this rule in the future.
+
+Finally we can say that _Jasonelle_ is still viable technology to be used in Apple ecosystem.
+
+## Complementary Tools
+
+There are lots of tools that ease the developer life. Such tools like https://shoutem.com/[Shoutem] that enables making apps with drag and drop components. https://expo.io/[Expo] that ease _React Native_ app development. https://github.com/infinitered/ignite[Ignite] as a CLI that contains a boilerplate for _React Native_, https://github.com/ant-design/ant-design[Ant Desing] for professionally designed components, or tools like https://www.sketch.com/[Sketch] that helps building interfaces.
+
+All of those are awesome tools. One of the main focus of _Jasonelle_ should be extensibility so the community can easily create integrations and tools that complements the core and ease developer life.
